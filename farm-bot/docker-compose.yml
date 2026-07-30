@@ -1,0 +1,22 @@
+services:
+  farm-bot:
+    build: .
+    image: farm-bot:latest
+    container_name: farm-bot
+    restart: unless-stopped
+    env_file:
+      - .env
+    # 额外命令行参数（可选），会追加到 python farm_bot.py 后面
+    # 例如：--reserve 20000000 -v --no-water
+    environment:
+      BOT_ARGS: "${BOT_ARGS:-}"
+    # 把日志持久化到宿主机 ./logs
+    volumes:
+      - ./logs:/app/logs
+    # 让脚本把日志写到挂载目录（脚本默认写到脚本同目录 farm_bot.log）
+    # 若要持久化日志，可在 BOT_ARGS 之外通过软链或修改脚本路径；见 README
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"

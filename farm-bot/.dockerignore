@@ -1,0 +1,8 @@
+.env
+logs/
+*.log
+cookie.txt
+__pycache__/
+*.pyc
+README.md
+farm-bot.service

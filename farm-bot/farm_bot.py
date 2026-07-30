@@ -425,7 +425,7 @@ def resolve_cookie(args) -> str:
 def main() -> int:
     ap = argparse.ArgumentParser(description="龙虾农场自动种收+偷菜 bot v2")
     ap.add_argument("--cookie", help="fz_lottery 的值（不含 cookie 名）")
-    ap.add_argument("--dry-run", action="store_true", help="只读模式，不产生花费")
+    ap.add_argument("--dry-run", action="store_true", help="只读模式，��产生花费")
     ap.add_argument("--once", action="store_true", help="只执行一个周期")
     ap.add_argument("--scan-gap", type=float, default=0.0,
                     help="两次 targets 扫描之间的额外间隔(秒)，默认 0")
@@ -549,5 +549,5 @@ if __name__ == "__main__":
 # 4) 除虫 = 12% 产出，只减半被偷上限（约 3.75%）⇒ 不合算，不做。
 # 5) 守卫 = 22.6M🦞/24h 能 100% 防偷 ⇒ 必续费。
 # 6) 偷菜次数/金币均不限（limit=0 即不限），发现可偷地块后连偷到上限。
-# 7) UA 必须避开 "Python-urllib/3.14" 等 CF 黑名单；本脚本使用 "farm-bot/1.0"。
+# 7) UA 必须��开 "Python-urllib/3.14" 等 CF 黑名单；本脚本使用 "farm-bot/1.0"。
 # ======================================================================
